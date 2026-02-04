@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shraddha CAN-STOP Walkathon 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .bg-mesh { background: linear-gradient(135deg, #4c1d95 0%, #831843 100%); }
+        /* Professional BIB Design Styles */
+        #ticket-container {
+            width: 600px;
+            height: 400px;
+            background: #fff;
+            position: relative;
+            font-family: 'Arial Black', sans-serif;
+            border: 10px solid #4c1d95;
+            display: none; /* Only visible during PDF capture */
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans antialiased">
+
+    <div class="bg-yellow-400 py-2 text-center text-purple-900 font-black uppercase text-sm sticky top-0 z-50">
+        <span id="countdown">Loading...</span>
+    </div>
+
+    <header class="bg-mesh text-white py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="md:w-2/3">
+                <h1 class="text-5xl md:text-7xl font-black italic mb-4 leading-tight tracking-tighter">
+                    CAN-STOP <br><span class="text-yellow-400 uppercase">Walkathon</span>
+                </h1>
+                <p class="text-xl font-bold text-purple-100">Shraddha Children's Academy | Padur</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-xl text-center">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://shraddha-walk.com" alt="QR" class="mx-auto">
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <div class="bg-white p-8 rounded-[2.5rem] shadow-2xl border border-purple-50">
+            <h2 class="text-3xl font-black text-purple-950 mb-8 italic"><i class="fas fa-ticket-alt text-pink-600 mr-2"></i>Registration</h2>
+            
+            <form id="regForm" class="space-y-6">
+                <input type="text" id="userName" required placeholder="Participant Full Name" class="w-full p-4 rounded-xl border-2 border-slate-100 bg-slate-50 focus:border-purple-500 outline-none font-bold">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" id="userAge" required min="10" placeholder="Age" class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50 font-bold">
+                    <select id="category" class="p-4 rounded-xl border-2 border-slate-100 bg-slate-50 font-bold">
+                        <option>3K WALK</option>
+                        <option>5K RUN</option>
+                    </select>
+                </div>
+
+                <div class="bg-purple-900 text-white p-6 rounded-2xl flex justify-between items-center">
+                    <span class="font-bold text-purple-200 uppercase">Registration Fee:</span>
+                    <span id="feeDisplay" class="text-4xl font-black text-yellow-400">₹0</span>
+                </div>
+
+                <button type="submit" class="w-full bg-pink-600 hover:bg-purple-700 text-white font-black py-5 rounded-2xl transition-all shadow-lg active:scale-95">
+                    GENERATE OFFICIAL BIB TICKET
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <div id="ticket-container">
+        <div style="background:#4c1d95; color:#fff; padding:20px; text-align:center;">
+            <h1 style="margin:0; font-size:28px; letter-spacing:2px;">OFFICIAL BIB PASS</h1>
+            <p style="margin:0; color:#facc15; font-size:14px;">CAN-STOP WALKATHON 2026</p>
+        </div>
+        
+        <div style="padding:30px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <p style="color:#999; font-size:12px; margin:0;">PARTICIPANT NAME</p>
+                <h2 id="pdfName" style="font-size:48px; color:#333; margin:0; line-height:1;">NAME</h2>
+                
+                <div style="margin-top:30px; display:flex; gap:20px;">
+                    <div>
+                        <p style="color:#999; font-size:12px; margin:0;">CATEGORY</p>
+                        <p id="pdfCat" style="font-size:24px; color:#4c1d95; margin:0;">3K WALK</p>
+                    </div>
+                    <div>
+                        <p style="color:#999; font-size:12px; margin:0;">DATE</p>
+                        <p style="font-size:24px; color:#4c1d95; margin:0;">FEB 22</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align:right;">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=VERIFIED_USER" style="border:4px solid #f3f4f6; padding:5px;">
+                <p style="font-size:10px; color:#999; margin-top:5px;">Scan to Verify</p>
+            </div>
+        </div>
+
+        <div style="position:absolute; bottom:0; width:100%; background:#facc15; padding:15px; text-align:center;">
+            <p style="margin:0; font-size:12px; color:#4c1d95; font-weight:bold;">SHRADDHA CHILDREN'S ACADEMY | PADUR, CHENNAI</p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown
+        const eventDate = new Date("Feb 22, 2026 06:00:00").getTime();
+        setInterval(() => {
+            const diff = eventDate - new Date().getTime();
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById("countdown").innerText = `HURRY! EVENT STARTS IN: ${d}d ${h}h ${m}m ${s}s`;
+        }, 1000);
+
+        // Fee logic
+        document.getElementById('userAge').addEventListener('input', (e) => {
+            const age = e.target.value;
+            document.getElementById('feeDisplay').innerText = (age >= 10 && age < 18) ? "₹100" : (age >= 18) ? "₹150" : "₹0";
+        });
+
+        // Form Submission with Fixed PDF Logic
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 1. Fire Confetti
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+
+            // 2. Prepare Ticket Data
+            document.getElementById('pdfName').innerText = document.getElementById('userName').value.toUpperCase();
+            document.getElementById('pdfCat').innerText = document.getElementById('category').value;
+
+            // 3. Render PDF (Show-Capture-Hide logic)
+            const element = document.getElementById('ticket-container');
+            element.style.display = 'block'; // Make visible for the generator
+
+            const opt = {
+                margin: 0,
+                filename: 'Walkathon_BIB_2026.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'px', format: [600, 400], orientation: 'landscape' }
+            };
+
+            // Run generation
+            html2pdf().set(opt).from(element).save().then(() => {
+                element.style.display = 'none'; // Hide it back
+                alert("Registration Successful! Your BIB has been downloaded.");
+            }).catch(err => {
+                console.error("PDF Error:", err);
+                element.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
